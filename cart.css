@@ -1,0 +1,211 @@
+.cart-section {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(13, 15, 18, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 9999;
+}
+
+.cart-page {
+  width: 100%;
+  max-width: 780px;
+  background-color: #16191f;
+  border: 1px solid #a855f7;
+  border-radius: 16px;
+  padding: 28px 32px;
+  color: #f8fafc;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 32px;
+  align-items: stretch;
+  box-shadow:
+    0 0 24px rgba(168, 85, 247, 0.25),
+    0 20px 45px rgba(0, 0, 0, 0.7);
+}
+
+/* বাম পাশের প্রোডাক্ট ডিটেইলস অংশ */
+.product-details {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  border-right: 1px solid #262b36;
+  padding-right: 28px;
+}
+
+.product-details .one {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #ffffff;
+  border-bottom: 1px solid #262b36;
+  padding-bottom: 12px;
+  letter-spacing: 0.3px;
+}
+
+.cart-info {
+  min-height: 150px;
+  max-height: 260px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 14px;
+  padding: 8px 0;
+}
+
+.cart-info img {
+  width: 135px;
+  height: 135px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid #2e3442;
+  background-color: #0d0f12;
+}
+
+/* কোয়ান্টিটি (+ / -) বাটন বক্স */
+.quantity-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  background-color: #1e222b;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid #2e3442;
+  width: fit-content;
+}
+
+.plus-btn,
+.minus-btn {
+  width: 32px;
+  height: 32px;
+  background-color: #262b36;
+  color: #ffffff;
+  border: 1px solid #a855f7;
+  border-radius: 8px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.plus-btn:hover,
+.minus-btn:hover {
+  background-color: #7e22ce;
+  transform: translateY(-1px);
+}
+
+#qty {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #ffffff;
+  min-width: 24px;
+  text-align: center;
+}
+
+/* ডান পাশের টোটাল ও বাটন অংশ */
+.total-money {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding-left: 4px;
+}
+
+.total-money h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#cart-total {
+  color: #fbbf24;
+  font-weight: 800;
+  font-size: 1.5rem;
+}
+
+.total-money p {
+  font-size: 0.95rem;
+  color: #94a3b8;
+  line-height: 1.4;
+}
+
+.parchase-btn,
+.close-btn {
+  width: 100%;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease,
+    border-color 0.2s ease;
+}
+
+.parchase-btn {
+  margin-top: 12px;
+  background-color: #7e22ce;
+  color: #ffffff;
+}
+
+.parchase-btn:hover {
+  background-color: #6b21a8;
+  transform: translateY(-2px);
+}
+
+.close-btn {
+  background-color: #262b36;
+  color: #e2e8f0;
+  border: 1px solid #374151;
+}
+
+.close-btn:hover {
+  background-color: #dc2626;
+  color: #ffffff;
+  border-color: #dc2626;
+}
+
+/*-----    for screen    ------*/
+@media (max-width: 680px) {
+  .cart-page {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 22px 20px;
+  }
+
+  .product-details {
+    border-right: none;
+    border-bottom: 1px solid #262b36;
+    padding-right: 0;
+    padding-bottom: 18px;
+  }
+
+  .cart-info {
+    min-height: auto;
+    align-items: center;
+    text-align: center;
+  }
+
+  .quantity-box {
+    margin: 0 auto;
+  }
+
+  .total-money {
+    padding-left: 0;
+  }
+}

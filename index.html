@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MJ@Shop</title>
+  <link rel="stylesheet" href="design.css">
+  <link rel="stylesheet" href="gear.css">
+  <link rel="stylesheet" href="mobile.css">
+  <link rel="stylesheet" href="footer.css">
+  <link rel="stylesheet" href="cart.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body>
+  <div class="nav-bar">
+    <div class="text-logo">
+      <div class="logo-mj"><h1 class="mj">MJ</h1></div>
+       <div class="text-mj"><h3>MJ SHOP</h3></div>
+    </div>
+    <div class="nav">
+      <ul>
+        <li><a href="">Home</a></li>
+        <li><a href="">Shop</a></li>
+        <li><a href="">Catagories</a></li>
+        <li><a href="">Deals</a></li>
+        <li><a href="">About</a></li>        
+      </ul>
+    </div>
+    <div class="icons">
+      <i class="fa fa-search" aria-hidden="true"></i>
+      <i class="fa fa-shopping-cart" aria-hidden="true"></i>
+    </div>
+  </div>
+  
+  
+  <! ---- hero-section ---->
+  
+ <div class="hero-section">
+    
+<div class="shop-logo">
+      <img src="/png/shop-logo.jpg" alt="shop" class="shop-png">
+</div>
+    <div? class="owner-intro">
+      <h2 class="welcome">WELCOME TO MJ SHOP</h2>
+      <h1 class="technology">Technology Meets Your <span>LifeStyle.</span></h1>
+      <div class="details">
+      <p class="our-collection">Explore our collection of modern gadgets, electronics and smart accessories. We bring quality products and a better shopping experience together.</p>
+    </div>
+    </div>
+  
+</div>
+
+  <!------- Explore && Learn btn ----->
+  <div class="two-btn">
+    <button class="btn-1">Explore Products &#10230;</button>
+    <button class="btn-2">Learn More</button>
+  </div>
+   
+<!-- Featured Audio & Gadgets Section -->
+  
+<section class="headphn">
+
+    <div class="head-name">
+        <h2 class="headers">Featured Audio & Gadgets</h2>
+        <p>Discover our popular audio collection</p>
+    </div>
+
+    <div class="cards">
+
+        <!-- Product 1 -->
+        <div class="headphn-card">
+            <div class="product-img">
+                <img src="/png/headphn1.jpg" alt="Bose Headphones">
+                <span class="product-tag">Headphones</span>
+            </div>
+            <div class="product-info">
+                <h3>Bose QuietComfort Ultra</h3>
+                <p class="price">$349.00</p>
+                <button class="cart-btn">Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="headphn-card">
+            <div class="product-img">
+                <img src="/png/headphn2.jpg" alt="Sony Headphones">
+                <span class="product-tag">Headphones</span>
+            </div>
+            <div class="product-info">
+                <h3>Sony WH-1000XM5</h3>
+                <p class="price">$329.00</p>
+                <button class="cart-btn">Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="headphn-card">
+            <div class="product-img">
+                <img src="/png/headphn3.jpg" alt="Wireless Earbuds">
+                <span class="product-tag">Earbuds</span>
+            </div>
+            <div class="product-info">
+                <h3>JBL Charge 5</h3>
+                <p class="price">$249.00</p>
+                <button class="cart-btn">Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="headphn-card">
+            <div class="product-img">
+                <img src="/png/headphn4.jpg" alt="JBL Speaker">
+                <span class="product-tag">Speakers</span>
+            </div>
+            <div class="product-info">
+              <h3>Apple AirPods Pro (2nd Gen)</h3>
+                
+                <p class="price">$179.00</p>
+                <button class="cart-btn">Add to Cart</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+  
+  <!------ html section adding ----->
+<div id="gear-container"></div>
+<div id="mobile-container"></div>
+<div id="footer-container"></div>
+<div id="cart-container"></div>
+
+  <script>
+  function loadSection(url, targetId) {
+    fetch(url)
+      .then((res) => {
+        if (!res.ok) {
+          throw new Error("Failed to load " + url);
+        }
+        return res.text();
+      })
+      .then((html) => {
+        document.getElementById(targetId).innerHTML = html;
+      })
+      .catch((err) => console.error("Section load error:", err));
+  }
+
+  loadSection("gear.html", "gear-container");
+  loadSection("mobile.html", "mobile-container");
+  loadSection('footer.html',"footer-container");
+  loadSection('cart.html','cart-container');
+  </script>
+  <script src="app.js"> </script>
+</body>
+</html>
